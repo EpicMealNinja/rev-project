@@ -11,6 +11,7 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
         MoonCreationRepositoryTest.class,
         MoonRetrievalTests.class,
         MoonDeletionRepositoryTest.class,
+        PlanetDeletionRepositoryTest.class,
         PlanetRepositoryTest.class,
         UserDaoTests.class
 })
