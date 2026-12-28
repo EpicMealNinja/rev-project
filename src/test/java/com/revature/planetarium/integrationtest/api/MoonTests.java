@@ -16,6 +16,8 @@ import java.io.InputStream;
 import java.util.Map;
 import java.util.UUID;
 
+import static org.hamcrest.Matchers.equalTo;
+
 public class MoonTests {
     private static String planetarium;
     private static String planetariumCookie;
@@ -259,5 +261,18 @@ public class MoonTests {
 
     private String generateRandomMoonName() {
         return "Moon_" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"1"})
+    public void getMoonsByUserSuccessful(int userId) {
+        RestAssured.given()
+                .cookie("JSESSIONID", planetariumCookie)
+                .when()
+                .get(planetarium + "/user/" + userId + "/moon")
+                .then()
+                .statusCode(StatusCode.OK.code)
+                .contentType(ContentType.JSON)
+                .body("$[0].moonName", equalTo("Luna"));
     }
 }
