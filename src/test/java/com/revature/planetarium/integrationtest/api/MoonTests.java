@@ -275,4 +275,16 @@ public class MoonTests {
                 .contentType(ContentType.JSON)
                 .body("$[0].moonName", equalTo("Luna"));
     }
+
+    @ParameterizedTest
+    @CsvSource({"1", "2"})
+    public void getMoonsByUserUnauthenticated(int userId) {
+        RestAssured.when()
+                .get(planetarium + "/user/" + userId + "/moon")
+                .then()
+                .statusCode(StatusCode.UNAUTHORIZED.code)
+                .contentType(ContentType.HTML);
+    }
+
+    public void getMoonsByUserOtherUser(int userId) {}
 }
