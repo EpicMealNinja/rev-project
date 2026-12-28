@@ -1,7 +1,7 @@
 # UNIT-03 — Run duplicate-user cases in `createUserAlreadyExists`
 
 - Issue: [DEF-UNIT-03](issues.md#def-unit-03)
-- Status: Open, needs verification
+- Status: Passing in latest run, pending fix confirmation
 - Severity: Medium
 - Test level: Unit
 
