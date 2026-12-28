@@ -273,7 +273,9 @@ public class MoonTests {
                 .then()
                 .statusCode(StatusCode.OK.code)
                 .contentType(ContentType.JSON)
-                .body("$[0].moonName", equalTo("Luna"));
+                .body("$[0].moonId", equalTo(1))
+                .body("$[0].moonName", equalTo("Luna"))
+                .body("$[0].ownerId", equalTo(1));
     }
 
     @ParameterizedTest
