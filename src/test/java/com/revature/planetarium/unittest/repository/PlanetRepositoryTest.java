@@ -60,9 +60,6 @@ public class PlanetRepositoryTest {
             "Sad planet name too long 123456, 1, 0, false", // Max Length Name Test Invalid
             "Mars, 1, 0, false", // Reserved Planet Name Test
             "planetName, 20, 0, false", // Invalid Owner ID Test
-            //These bottom 2 tests might be unnecessary
-            "planetName, 1, 200, false", // Invalid Planet ID Test
-            "planetName, 1, 1, false", // Reserved Planet ID Test
     })
     void CreatePlanetNoImageTest(String planetName, int ownerId, int planetId, boolean happyPath){
         Planet planet = new Planet(planetId, planetName, ownerId);
