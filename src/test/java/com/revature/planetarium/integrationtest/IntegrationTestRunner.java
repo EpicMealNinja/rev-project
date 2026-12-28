@@ -16,6 +16,7 @@ import static io.cucumber.core.options.Constants.PLUGIN_PROPERTY_NAME;
         LoginApiTest.class,
         LogoutApiTest.class,
         GetPlanetsByOwnerTests.class,
+        RegisterTests.class,
 })
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty")
 public class IntegrationTestRunner {
