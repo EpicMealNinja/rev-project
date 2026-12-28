@@ -8,10 +8,10 @@ Based on the saved Maven Surefire XML in `target/surefire-reports`, the generate
 | --- | ---: | ---: | ---: | ---: | ---: |
 | System | 98 | 86 | 9 | 3 | 0 |
 | Integration | 70 | 66 | 4 | 0 | 0 |
-| Unit | 213 | 205 | 8 | 0 | 0 |
-| Total | 381 | 357 | 21 | 3 | 0 |
+| Unit | 213 | 209 | 4 | 0 | 0 |
+| Total | 381 | 361 | 17 | 3 | 0 |
 
-Counts use the Surefire suite totals, excluding zero-test runners. The Cucumber XML records the same 12 unsuccessful system scenarios as failures. Failures below are grouped by symptom. IDs are report-local. Severity is a proposed triage rating. All entries remain open for verification.
+Counts use the Surefire suite totals, excluding zero-test runners. The Cucumber XML records the same 12 unsuccessful system scenarios as failures. Failures below are grouped by symptom. IDs are report-local. Severity is a proposed triage rating. Active findings remain open for verification. Compared with the previous run, four duplicate-user unit failures now pass.
 
 ## System tests
 
@@ -40,10 +40,13 @@ Prioritize ownership checks on all read and delete routes. The HTTP results indi
 | --- | --- | --- | --- | --- | --- |
 | UNIT-01 | Medium | Create a planet or moon through the DAO with `document.txt` bytes. | Tests expect `SQLException` for unsupported image data. | No exception in either test. Confirm which layer owns validation. | `PlanetRepositoryTest.CreatePlanetImageTest[3]`, `MoonCreationRepositoryTest.createMoonImageTest[3]` |
 | UNIT-02 | Medium | Create a moon with planet identifier `43890213` using the mocked DAO. | Service throws `MoonFail` with `Invalid planet identifier` before DAO create. | `createMoon` was invoked on the DAO, violating the never-call assertion. Validate parent existence or adjust mock setup. | `MoonCreationServiceTest.createMoon_invalidOwnerId` |
-| UNIT-03 | Medium | Run duplicate-user cases in `createUserAlreadyExists`. | `User already exists` | `Invalid username` in four cases. Check fixture validity and validation order. | `UserServiceTests.createUserAlreadyExists[1–4]` |
 | UNIT-04 | Medium | Run invalid-password case #2. | `Invalid password` | `Failed to create user, please try again`. Check validation and DAO mock behavior. | `UserServiceTests.createUserInvalidPassword[2]` |
 
 Repository tests in the unit folder exercise SQLite and are grouped here according to project layout. Image validation may belong to the service layer, and service failures may reflect test setup or changed requirements. Confirm contracts before treating these as product defects.
+
+### Previous finding
+
+UNIT-03 (duplicate-user validation) had four failures in the previous run. No failures for this test appear in the new Surefire results. The finding passed in this run, pending confirmation of the fix.
 
 ## Follow-up
 
@@ -58,4 +61,4 @@ Each report links to its corresponding entry in the [local issue register](../..
 
 - System — [SYS-01](../../reports/defects/sys-01.md), [SYS-02](../../reports/defects/sys-02.md), [SYS-03](../../reports/defects/sys-03.md), [SYS-04](../../reports/defects/sys-04.md), [SYS-05](../../reports/defects/sys-05.md)
 - Integration — [INT-01](../../reports/defects/int-01.md), [INT-02](../../reports/defects/int-02.md), [INT-03](../../reports/defects/int-03.md), [INT-04](../../reports/defects/int-04.md)
-- Unit — [UNIT-01](../../reports/defects/unit-01.md), [UNIT-02](../../reports/defects/unit-02.md), [UNIT-03](../../reports/defects/unit-03.md), [UNIT-04](../../reports/defects/unit-04.md)
+- Unit — [UNIT-01](../../reports/defects/unit-01.md), [UNIT-02](../../reports/defects/unit-02.md), [UNIT-04](../../reports/defects/unit-04.md). Previous finding [UNIT-03](../../reports/defects/unit-03.md) passed in this run.

@@ -82,7 +82,7 @@ Local tracking issues for the saved 2026-12-28 run. Remote GitHub issue links ha
 <a id="def-unit-03"></a>
 ## DEF-UNIT-03 — Run duplicate-user cases in `createUserAlreadyExists`
 
-- Status: Open, needs verification
+- Status: Passing in latest run, pending fix confirmation
 - Severity: Medium
 - Report: [UNIT-03](unit-03.md)
 
