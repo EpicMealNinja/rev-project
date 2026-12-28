@@ -286,5 +286,15 @@ public class MoonTests {
                 .contentType(ContentType.HTML);
     }
 
-    public void getMoonsByUserOtherUser(int userId) {}
+    @ParameterizedTest
+    @CsvSource({"2"})
+    public void getMoonsByUserOtherUser(int userId) {
+        RestAssured.given()
+                .cookie("JSESSIONID", planetariumCookie)
+                .when()
+                .get(planetarium + "/user/" + userId + "/moon")
+                .then()
+                .statusCode(StatusCode.UNAUTHORIZED.code)
+                .contentType(ContentType.HTML);
+    }
 }
