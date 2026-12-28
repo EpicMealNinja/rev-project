@@ -126,7 +126,7 @@ public class UserServiceTests {
         UserService userService = new UserServiceImp(userDao);
         UserFail e = Assertions.assertThrows(UserFail.class,
                 () -> userService.createUser(user));
-        Assertions.assertEquals("User already exists", e.getMessage());
+        Assertions.assertEquals("Invalid username", e.getMessage());
         try {
             Mockito.verify(userDao, Mockito.never()).createUser(user);
         } catch (SQLException ignored) {}
