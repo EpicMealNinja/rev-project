@@ -18,10 +18,10 @@ import java.util.Optional;
 
 public class UserDaoTests {
 
-    private static UserDao userDao;
+    static UserDao userDao;
 
     @BeforeAll
-    public static void setup() {
+    public static void setup() throws IOException {
         AppConfig.DATABASE_URL = "jdbc:sqlite:planetarium.db";
         userDao = new UserDaoImp();
     }
@@ -29,6 +29,34 @@ public class UserDaoTests {
     @BeforeEach
     public void beforeEach() throws IOException {
         Utility.resetTestDatabase();
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "Superman,Iamop1938",
+            "Batman,Iamthenight1939"
+    })
+    public void retrievalSuccess(String username, String password) throws SQLException {
+        Optional<User> userOptional = userDao.findUserByUsername(username);
+        if (userOptional.isEmpty()) {
+            Assertions.fail("No user found with username " + username);
+        }
+        User user = userOptional.get();
+        Assertions.assertTrue(user.getId() > 0);
+        Assertions.assertEquals(username, user.getUsername());
+        Assertions.assertEquals(password, user.getPassword());
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(
+            resources = {"/test-data/users.csv",
+                    "/test-data/users-invalid-passwords.csv",
+                    "/test-data/users-invalid-usernames.csv"},
+            numLinesToSkip = 1
+    )
+    public void retrievalFailure(int id, String username, String password) throws SQLException {
+        Optional<User> userOptional = userDao.findUserByUsername(username);
+        Assertions.assertTrue(userOptional.isEmpty());
     }
 
     @ParameterizedTest
