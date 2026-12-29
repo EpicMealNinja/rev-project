@@ -1,0 +1,23 @@
+{
+  "name": "rev-project",
+  "version": "1.0.0",
+  "description": "When you first set up the planetarium project, add the following CLI arguments to the main run configuration:",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EpicMealNinja/rev-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/EpicMealNinja/rev-project/issues"
+  },
+  "homepage": "https://github.com/EpicMealNinja/rev-project#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
