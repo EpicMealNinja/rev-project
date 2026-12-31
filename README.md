@@ -1,9 +1,12 @@
 # Planetarium setup
 
-When you first set up the planetarium project, add the following CLI arguments to the main run configuration:
+## Run in VS Code
 
-```
---database-url jdbc:sqlite:planetarium.db 
---planetarium-url localhost:8080 
---environment test
-```
+1. Install JDK 21 and the VS Code Extension Pack for Java.
+2. Open this project folder in VS Code and wait for Maven project import to finish.
+3. Open Run and Debug, select **Run Planetarium (localhost:8080)**, and press F5.
+4. Open [http://localhost:8080](http://localhost:8080).
+
+The launch configuration uses `planetarium.db` in the project root. The database is ignored by Git. If it is missing on a fresh checkout, initialize it using `src/main/resources/setup-reset.sql` and the image parameters, or supply an existing database at that path. The setup script drops existing tables, so only run it against a database you intend to reset.
+
+The launch configuration uses the `development` environment. The `/reset` endpoint is enabled only when `--environment test` is explicitly selected.
