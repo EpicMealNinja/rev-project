@@ -2,7 +2,6 @@ import type { Dialog, Locator, Page } from "@playwright/test";
 
 export class LoginPagePOM {
     private readonly url = "http://localhost:8080/";
-
     private usernameBox: Locator;
     private passwordBox: Locator;
     private loginButton: Locator;
