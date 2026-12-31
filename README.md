@@ -9,4 +9,4 @@
 
 The launch configuration uses `planetarium.db` in the project root. The database is ignored by Git. If it is missing on a fresh checkout, initialize it using `src/main/resources/setup-reset.sql` and the image parameters, or supply an existing database at that path. The setup script drops existing tables, so only run it against a database you intend to reset.
 
-The launch configuration uses the `development` environment. The `/reset` endpoint is enabled only when `--environment test` is explicitly selected.
+The launch configuration uses `--environment test` to enable `POST /reset` for the Playwright exercises. It uses the same `planetarium.db` file. Each registration test resets and reseeds this database, deleting any changes since the last reset. Keep Playwright at one worker while using the shared database.

@@ -10,7 +10,7 @@
             "args": [
                 "--database-url", "jdbc:sqlite:planetarium.db",
                 "--planetarium-url", "localhost:8080",
-                "--environment", "development"
+                "--environment", "test"
             ]
         }
     ]
