@@ -1,4 +1,4 @@
-import type { UserData } from "./interfaces";
+import type { PlanetData, UserData } from "./interfaces";
 
 export const registrationData: (UserData & { expectedMessage: string })[] = [
     {
@@ -109,6 +109,54 @@ export const loginData: UserData[] = [
     {
         username: 'EricTrainingRev',
         password: 'validPassword123',
+        expectPass: false,
+    },
+]
+
+export const planetData: PlanetData[] = [
+    {
+        planetName: 'j',
+        imagePath: undefined,
+        expectPass: true,
+    },
+    {
+        planetName: 'Happy planet long name-55_281A',
+        imagePath: undefined,
+        expectPass: true,
+    },
+    {
+        planetName: '',
+        imagePath: undefined,
+        expectPass: false,
+    },
+    {
+        planetName: 'Sad planet name too long 123456',
+        imagePath: undefined,
+        expectPass: false,
+    },
+    {
+        planetName: 'Mars',
+        imagePath: undefined,
+        expectPass: false,
+    },
+    {
+        planetName: 'Planet',
+        imagePath: 'src/test/resources/images/valid_icon.png',
+        expectPass: true,
+    },
+    {
+        planetName: 'Planet',
+        imagePath: 'src/test/resources/images/valid_photo.jpeg',
+        expectPass: true,
+    },
+    {
+        planetName: 'Planet',
+        imagePath: 'src/test/resources/images/animated.gif',
+        expectPass: false,
+    },
+    {
+        planetName: 'Planet',
+        imagePath: 'src/test/resources/images/document.txt',
         expectPass: false,
     },
 ]

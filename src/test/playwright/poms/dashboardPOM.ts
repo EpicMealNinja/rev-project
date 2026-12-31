@@ -1,4 +1,4 @@
-import type { Locator, Page } from "@playwright/test";
+import type { Dialog, Locator, Page, Response } from "@playwright/test";
 
 export type Celestial = {
     type: 'planet' | 'moon';
@@ -40,6 +40,51 @@ export class DashboardPagePOM {
     async openPage() {
         await this.page.goto(this.url);
     }
+
+    private async submitWithAlert(button: Locator, method: 'POST' | 'DELETE' = 'POST'): Promise<string | undefined> {
+        let timer: ReturnType<typeof setTimeout>;
+        let onDialog: (dialog: Dialog) => void;
+        let onResponse: (response: Response) => void;
+        let onPageError: (error: Error) => void;
+        const result = new Promise<string | undefined>((resolve, reject) => {
+            onDialog = async dialog => {
+                try {
+                    const message = dialog.message();
+                    await dialog.dismiss();
+                    resolve(message);
+                } catch (error) {
+                    reject(error);
+                }
+            };
+            onResponse = response => {
+                if (response.request().method() === method &&
+                    new URL(response.url()).pathname.startsWith('/planetarium/') &&
+                    response.status() === (method === 'POST' ? 201 : 204)) {
+                    resolve(undefined);
+                }
+            };
+            onPageError = error => {
+                if (error.message === 'Invalid file type: must be an image' || error.message === 'Failed to read file') {
+                    resolve(error.message);
+                } else {
+                    reject(error);
+                }
+            };
+            this.page.on('dialog', onDialog);
+            this.page.on('response', onResponse);
+            this.page.on('pageerror', onPageError);
+            timer = setTimeout(() => reject(new Error('Timed out waiting for dashboard action')), 30000);
+        });
+        try {
+            const [, message] = await Promise.all([button.click(), result]);
+            return message;
+        } finally {
+            clearTimeout(timer!);
+            this.page.off('dialog', onDialog!);
+            this.page.off('response', onResponse!);
+            this.page.off('pageerror', onPageError!);
+        }
+    }
     
     async createPlanet(name: string, imagePath?: string) {
         await this.celestialBodySelector.selectOption('planet');
@@ -49,7 +94,7 @@ export class DashboardPagePOM {
             await this.planetImageInput.setInputFiles(imagePath);
         }
 
-        await this.createPlanetButton.click();
+        return await this.submitWithAlert(this.createPlanetButton);
     }
     
     async createMoon(name: string, orbits: number, imagePath?: string) {
@@ -61,19 +106,19 @@ export class DashboardPagePOM {
             await this.moonImageInput.setInputFiles(imagePath);
         }
 
-        await this.createMoonButton.click();
+        return await this.submitWithAlert(this.createMoonButton);
     }
 
     async deletePlanet(name: string) {
         await this.celestialBodySelector.selectOption('planet');
         await this.deleteInput.fill(name);
-        await this.deleteButton.click();
+        return await this.submitWithAlert(this.deleteButton, 'DELETE');
     }
 
     async deleteMoon(name: string) {
         await this.celestialBodySelector.selectOption('moon');
         await this.deleteInput.fill(name);
-        await this.deleteButton.click();
+        return await this.submitWithAlert(this.deleteButton, 'DELETE');
     }
     
     async findCelestial(name: string): Promise<Celestial | null> {
